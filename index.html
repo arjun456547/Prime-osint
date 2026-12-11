@@ -15,7 +15,6 @@ h1{color:#36d9ff;margin-bottom:5px}
 h2{font-size:19px;margin-top:0}
 input{width:100%;padding:14px;margin:10px 0;background:#081222;color:white;border:1px solid #344967;border-radius:8px;font-size:16px}
 button{padding:13px 18px;background:#16bce4;color:#06101b;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-button:hover{opacity:.85}
 .result{margin-top:12px;padding:12px;border-radius:8px;background:#091424;color:#b9d8f5;overflow-wrap:anywhere}
 .hidden{display:none}
 .notice{color:#b9c9df;line-height:1.6;font-size:14px}
@@ -25,71 +24,61 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </head>
 <body>
 <div class="container">
-  <section id="disclaimer" class="card">
-    <h1>AlokOSINT</h1>
-    <h2>Disclaimer</h2>
-    <p class="notice">This website is intended for educational purposes and privacy-respecting verification only. Do not use it to obtain another person's private information without authorization and consent.</p>
-    <button onclick="enterSite()">I Understand</button>
-  </section>
-
-  <main id="mainSite" class="hidden">
-    <header>
-      <h1>AlokOSINT</h1>
-      <p class="subtitle">Privacy-Respecting Verification Portal</p>
-    </header>
-
-    <section class="card">
-      <h2>Phone Number Verification</h2>
-      <p class="notice">Enter a 10-digit Indian mobile number.</p>
-      <input id="phone" type="tel" maxlength="10" inputmode="numeric" placeholder="Enter phone number">
-      <button onclick="verifyPhone()">Verify Number</button>
-      <div id="phoneResult" class="result hidden" aria-live="polite"></div>
-    </section>
-
-    <section class="card">
-      <h2>Aadhaar Verification</h2>
-      <p class="notice">Format validation only. This demo does not retrieve Aadhaar identity details or send your number to a server.</p>
-      <input id="aadhaar" type="password" maxlength="12" inputmode="numeric" placeholder="Enter Aadhaar number" autocomplete="off">
-      <button onclick="verifyAadhaar()">Validate Format</button>
-      <div id="aadhaarResult" class="result hidden" aria-live="polite"></div>
-    </section>
-
-    <section class="card">
-      <h2>Aadhaar to FamilyInfo</h2>
-      <p class="notice">FamilyInfo feature is currently under development.</p>
-      <button disabled>Coming Soon</button>
-    </section>
-
-    <footer>Developer by Alok</footer>
-  </main>
+<section id="disclaimer" class="card">
+<h1>AlokOSINT</h1><h2>Disclaimer</h2>
+<p class="notice">This website is intended for educational purposes and privacy-respecting verification only. Do not use it to obtain another person's private information without authorization and consent.</p>
+<button onclick="enterSite()">I Understand</button>
+</section>
+<main id="mainSite" class="hidden">
+<header><h1>AlokOSINT</h1><p class="subtitle">Privacy-Respecting Verification Portal</p></header>
+<section class="card">
+<h2>Phone Number Verification</h2>
+<p class="notice">Enter a 10-digit Indian mobile number.</p>
+<input id="phone" type="tel" maxlength="10" inputmode="numeric" placeholder="Enter phone number">
+<button onclick="verifyPhone()">Verify Number</button>
+<div id="phoneResult" class="result hidden" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>Aadhaar Verification</h2>
+<p class="notice">Format validation only. This demo does not retrieve Aadhaar identity details or send your number to a server.</p>
+<input id="aadhaar" type="password" maxlength="12" inputmode="numeric" placeholder="Enter Aadhaar number" autocomplete="off">
+<button onclick="verifyAadhaar()">Validate Format</button>
+<div id="aadhaarResult" class="result hidden" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>Aadhaar to FamilyInfo</h2>
+<p class="notice">FamilyInfo feature is currently under development.</p>
+<button disabled>Coming Soon</button>
+</section>
+<footer>Developer by Alok</footer>
+</main>
 </div>
-
 <script>
 function enterSite(){
-  document.getElementById("disclaimer").classList.add("hidden");
-  document.getElementById("mainSite").classList.remove("hidden");
+ document.getElementById("disclaimer").classList.add("hidden");
+ document.getElementById("mainSite").classList.remove("hidden");
 }
 function showResult(id,message){
-  const box=document.getElementById(id);
-  box.textContent=message;
-  box.classList.remove("hidden");
+ const box=document.getElementById(id);
+ box.textContent=message;
+ box.classList.remove("hidden");
 }
 function verifyPhone(){
-  const phone=document.getElementById("phone").value.trim();
-  if(!/^[6-9]\\d{9}$/.test(phone)){
-    showResult("phoneResult","Please enter a valid 10-digit Indian mobile number.");
-    return;
-  }
-  showResult("phoneResult","Format valid. No personal identity lookup was performed.");
+ const phone=document.getElementById("phone").value.trim();
+ if(!/^[6-9]\d{9}$/.test(phone)){
+  showResult("phoneResult","Please enter a valid 10-digit Indian mobile number.");
+  return;
+ }
+ showResult("phoneResult","Format valid. No personal identity lookup was performed.");
 }
 function verifyAadhaar(){
-  const aadhaar=document.getElementById("aadhaar").value.trim();
-  if(!/^\\d{12}$/.test(aadhaar)){
-    showResult("aadhaarResult","Enter a 12-digit Aadhaar number.");
-    return;
-  }
-  document.getElementById("aadhaar").value="";
-  showResult("aadhaarResult","12-digit format accepted. No Aadhaar details were retrieved or stored.");
+ const aadhaar=document.getElementById("aadhaar").value.trim();
+ if(!/^\d{12}$/.test(aadhaar)){
+  showResult("aadhaarResult","Enter a 12-digit Aadhaar number.");
+  return;
+ }
+ document.getElementById("aadhaar").value="";
+ showResult("aadhaarResult","12-digit format accepted. No Aadhaar details were retrieved or stored.");
 }
 </script>
 </body>
